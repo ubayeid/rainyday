@@ -125,14 +125,11 @@ print('''Welcome to RainyDay, a framework for coupling remote sensing precipitat
 # USER DEFINED INFO
 #==============================================================================
 start = time.time()
-parameterfile='ttt'
-
 if(len(sys.argv))<=1:
     sys.exit("You didn't specify a parameter file")
-    
+
 try:
-    #parameterfile=sys.argv[1]
-    parameterfile='/Users/daniel/Documents/RainyDay/RainyDay/Examples/BigThompson/BigThompsonExample.json'
+    parameterfile=sys.argv[1]
     print("reading in the parameter file...")
     ### Cardinfo takes in the  'JSON' file parameters
     with open(parameterfile, 'r') as read_file:
@@ -1281,6 +1278,8 @@ if CreateCatalog:
                                               cattime,latrange,lonrange,\
                                                   storm_name,catmask,parameterfile,domainmask,\
                                                      nstorms,catduration,storm_num=int(i),timeresolution=rainprop.timeres)
+            else:
+                raise
     end = time.time()   
     print(f"catalog timer: {(end-proc_start)/60.:0.2f} minutes")
 

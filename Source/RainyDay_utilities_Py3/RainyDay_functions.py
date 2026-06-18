@@ -1642,7 +1642,8 @@ def writecatalog(scenarioname, catrain, catmax, catx, caty, cattime, latrange, l
     catalog = xr.Dataset(data_vars = data_vars, coords = coords, attrs = attrs)
     catalog.time.encoding['units'] = "minutes since 1970-01-01 00:00:00"
 
-    catalog.to_netcdf(catalogname)
+    catalog.load()
+    catalog.to_netcdf(catalogname, engine='netcdf4')
     catalog.close()
 
 
